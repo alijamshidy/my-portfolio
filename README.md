@@ -1,119 +1,67 @@
-# My Portfolio — Ali Jamshidy
+# My portfolio
 
-A **single-page personal portfolio** for Ali Jamshidy, Full-Stack Developer, built with **Next.js 16, React 19, TypeScript, and Tailwind CSS v4** — featuring a hero section, services, projects, tabbed skills, and a contact form in a clean dark-accented design.
+The personal portfolio of Ali Jamshidy, a full-stack developer. It is a single-page Next.js 16 site with a hero, services, selected projects, tabbed skills, and a contact form.
 
-> ℹ️ The package name is `cv` (this project started as a CV site) — the repository is `my-portfolio`.
+Live site: [my-portfolio-dun-eight-43.vercel.app](https://my-portfolio-dun-eight-43.vercel.app)
 
----
+![Hero section of the portfolio](docs/screenshots/hero.png)
 
-## 📸 Screenshots
+## Sections
 
-| Hero (`#home`) | Projects (`#projects`) |
-|----------------|------------------------|
-| ![Hero section](docs/screenshots/hero.png) | ![Projects section](docs/screenshots/projects.png) |
+| Section | Anchor | Content |
+| --- | --- | --- |
+| Header | none | Fixed navigation bar with anchor links and a mobile menu |
+| Hero | `#home` | Introduction, availability badge, call-to-action buttons, and GitHub and LinkedIn links |
+| About | `#about` | Four service cards |
+| Projects | `#projects` | One featured project with a CSS dashboard mockup and three project cards that link to GitHub |
+| Skills | `#skills` | Frontend, backend, and workflow tabs with skill level bars |
+| Contact | `#contact` | Contact details and a form |
+| Footer | none | Social links |
 
----
+![Projects section of the portfolio](docs/screenshots/projects.png)
 
-## ✨ Sections
+## Tech stack
 
-| Section | Anchor | Description |
-|---------|--------|-------------|
-| **Header** | — | Fixed blurred navbar with "AJ." logo, anchor links, and a mobile menu |
-| **Hero** | `#home` | Radial-gradient backdrop, "Available for freelance" badge, CTA buttons, GitHub/LinkedIn links |
-| **About** | `#about` | Four service cards — frontend, backend, data, delivery |
-| **Projects** | `#projects` | One featured project with a pure-CSS dashboard mockup + 3 project cards, linked to real GitHub repos |
-| **Skills** | `#skills` | Tabbed skill lists (Frontend / Backend / Workflow) with level bars |
-| **Contact** | `#contact` | Contact card + form (submits via `mailto:` — no backend needed) |
-| **Footer** | — | Dynamic year + social links |
+- [Next.js 16](https://nextjs.org/) (App Router), [React 19](https://react.dev/), and [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS 4](https://tailwindcss.com/) with `tw-animate-css`
+- shadcn-style components in `components/ui/`, built on [Radix UI](https://www.radix-ui.com/) and [Base UI](https://base-ui.com/)
+- [Lucide](https://lucide.dev/) and [Hugeicons](https://hugeicons.com/) for icons
+- Inter, Geist, and Geist Mono through `next/font`
 
-All content (name, title, email, social links, project list) is centralized in [`lib/data.ts`](lib/data.ts), which also feeds the SEO metadata.
+## Getting started
 
----
+You need Node.js 20.9 or later and [pnpm](https://pnpm.io/).
 
-## 🛠 Tech Stack
+```bash
+git clone https://github.com/alijamshidy/my-portfolio.git
+cd my-portfolio
+pnpm install
+pnpm dev
+```
 
-- [Next.js 16](https://nextjs.org/) (App Router) + [React 19](https://react.dev/) + [TypeScript 5](https://www.typescriptlang.org/)
-- [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/postcss`) + [tw-animate-css](https://github.com/Wombosvideo/tw-animate-css) — animations are pure CSS (no animation library)
-- [shadcn/ui](https://ui.shadcn.com/)-style primitives (`components/ui/`) built on [Radix UI](https://www.radix-ui.com/) and [@base-ui/react](https://base-ui.com/)
-- [lucide-react](https://lucide.dev/) + [@hugeicons/react](https://hugeicons.com/) — icons
-- Fonts: Inter, Geist, Geist Mono via `next/font`
-- **Package manager: [pnpm](https://pnpm.io/)**
-
----
-
-## 💻 Installation
-
-### Prerequisites
-- **Node.js 20.9+** (required by Next.js 16)
-- **pnpm 10+**
-
-### Quick Start
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/alijamshidy/my-portfolio.git
-   cd my-portfolio
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   pnpm install
-   ```
-
-3. **Run the development server:**
-   ```bash
-   pnpm dev
-   ```
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-4. **Build for production:**
-   ```bash
-   pnpm build
-   pnpm start
-   ```
-
-No environment variables are required — everything is configured in code.
-
----
-
-## 📦 Available Scripts
+Open `http://localhost:3000`. The site needs no environment variables.
 
 | Script | Description |
-|--------|-------------|
+| --- | --- |
 | `pnpm dev` | Start the development server |
-| `pnpm build` | Build for production |
-| `pnpm start` | Start the production server |
+| `pnpm build` | Create a production build |
+| `pnpm start` | Run the production build |
+| `pnpm lint` | Run ESLint |
 
----
+## Customize the content
 
-## 📁 Project Structure
+`lib/data.ts` holds the name, title, description, email, social links, navigation links, project list, and skill levels. The page metadata reads from the same file, so edits appear in the page title and description too.
 
-```
-my-portfolio/
-├── app/                    # App Router: layout, page, favicon, globals.css
-├── components/
-│   ├── ui/                 # shadcn/ui-style primitives
-│   ├── Header.tsx          # Fixed blurred navbar
-│   ├── Hero.tsx            # Hero section
-│   ├── About.tsx           # Service cards
-│   ├── Projects.tsx        # Projects section
-│   ├── Skills.tsx          # Tabbed skills
-│   ├── Contact.tsx         # Contact card + form
-│   └── Footer.tsx          # Footer
-├── lib/
-│   ├── data.ts             # All site content (name, links, projects, skills)
-│   └── utils.ts            # cn() helper
-└── public/                 # Static assets
+The contact form posts to a `mailto:` address, which opens the visitor's email client. The site has no backend.
+
+## Project structure
+
+```text
+app/          root layout, page, and global styles
+components/   one component per section, plus ui primitives
+lib/          site content in data.ts and the cn() helper
+public/       static assets
+docs/         README screenshots
 ```
 
----
-
-## 📜 License
-
-This project is **private** and all rights are reserved.
-
----
-
-## 🏷 Topics
-
-`portfolio`, `nextjs`, `react`, `typescript`, `tailwindcss`, `shadcn-ui`, `personal-website`, `developer-portfolio`
+The package name is `cv`, from the time this project started as a CV site.
